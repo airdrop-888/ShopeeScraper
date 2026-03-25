@@ -113,11 +113,17 @@ if (typeof window.ShopeeAffiliateScraper === 'undefined') {
                         }
 
                         // --- 4. Close the Modal ---
+                        // Try explicitly clicking the Ant Design close button or any close-labeled button
+                        const specificCloseBtns = Array.from(document.querySelectorAll('button.ant-modal-close, button[aria-label="Close"]'));
+                        if (specificCloseBtns.length > 0) {
+                            specificCloseBtns.forEach(btn => btn.click());
+                        }
+
                         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true }));
                         await sleep(100);
 
                         // Fallback manual close
-                        const dialogs = document.querySelectorAll('[role="dialog"], .shopee-modal');
+                        const dialogs = document.querySelectorAll('[role="dialog"], .shopee-modal, .ant-modal');
                         if (dialogs.length > 0) {
                             const bgOverlay = dialogs[0].parentElement;
                             if (bgOverlay) bgOverlay.click();

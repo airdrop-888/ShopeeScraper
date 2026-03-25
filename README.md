@@ -48,6 +48,7 @@ A powerful, high-performance Chrome Extension designed to automate the extractio
 
 ## 📌 Version History
 
+- **v1.1.1** - Fixed modal close issue specifically for new Ant Design UI components.
 - **v1.1.0** - Added robust duplicate link prevention to ensure all scraped URLs are unique.
 - **v1.0.0** - Initial release with core scraping and filtering features.
 
