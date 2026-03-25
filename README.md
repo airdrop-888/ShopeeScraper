@@ -46,6 +46,11 @@ A powerful, high-performance Chrome Extension designed to automate the extractio
 - **Vanilla JavaScript (ES6+):** For fast and reliable DOM manipulation.
 - **Chrome Extensions API (Manifest V3):** The latest and most secure standard for browser extensions.
 
+## 📌 Version History
+
+- **v1.1.0** - Added robust duplicate link prevention to ensure all scraped URLs are unique.
+- **v1.0.0** - Initial release with core scraping and filtering features.
+
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/airdrop-888/ShopeeScraper/issues).

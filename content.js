@@ -87,7 +87,7 @@ if (typeof window.ShopeeAffiliateScraper === 'undefined') {
                             const inputs = Array.from(document.querySelectorAll('input, textarea'));
                             const linkInput = inputs.find(inp => inp.value && inp.value.includes('s.shopee.co.id'));
 
-                            if (linkInput) {
+                            if (linkInput && !validUrls.includes(linkInput.value)) {
                                 foundLink = linkInput.value;
                                 break;
                             } else {
@@ -96,7 +96,7 @@ if (typeof window.ShopeeAffiliateScraper === 'undefined') {
                                 const linkEl = els.find(el => el.innerText && el.innerText.includes('https://s.shopee.co.id/'));
                                 if (linkEl) {
                                     const match = linkEl.innerText.match(/(https:\/\/s\.shopee\.co\.id\/[\w-]+)/);
-                                    if (match) {
+                                    if (match && !validUrls.includes(match[1])) {
                                         foundLink = match[1];
                                         break;
                                     }
