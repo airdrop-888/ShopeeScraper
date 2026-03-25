@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Affiliate Scraper</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Shopee Scraper</h1>
+      <p>Filter & Export Affiliate Links</p>
+    </header>
+
+    <main>
+      <div class="form-group">
+        <label for="minPrice">Min Price (Rp)</label>
+        <input type="number" id="minPrice" placeholder="e.g. 150000" min="0">
+      </div>
+
+      <div class="form-group">
+        <label for="maxPrice">Max Price (Rp)</label>
+        <input type="number" id="maxPrice" placeholder="Unlimited" min="0">
+      </div>
+
+      <div class="form-group">
+        <label for="minCommission">Min Commission (%)</label>
+        <input type="number" id="minCommission" placeholder="e.g. 10" min="0" max="100">
+      </div>
+
+      <div class="form-group">
+        <label for="minSold">Min Sold Quantity</label>
+        <input type="number" id="minSold" placeholder="e.g. 10000" min="0">
+        <small class="hint">Use full number (e.g. 10000 for 10RB)</small>
+      </div>
+
+      <div class="form-group">
+        <label for="targetCount">Target Link Count</label>
+        <input type="number" id="targetCount" value="50" min="1">
+        <small class="hint">Total links to collect before stopping.</small>
+      </div>
+    </main>
+
+    <div class="status-box" id="statusBox" data-state="idle">
+      <div class="spinner hidden" id="spinner"></div>
+      <p id="statusText">Ready to start scraping.</p>
+    </div>
+
+    <div class="actions">
+      <button id="startBtn" class="btn primary-btn">Start Scraping</button>
+      <button id="downloadBtn" class="btn success-btn hidden">Download .txt</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

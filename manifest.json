@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Affiliate Scraper",
+  "version": "1.0",
+  "description": "Scrapes Shopee Affiliate Dashboard for product URLs based on user criteria.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "*://affiliate.shopee.co.id/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Affiliate Scraper"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://affiliate.shopee.co.id/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
